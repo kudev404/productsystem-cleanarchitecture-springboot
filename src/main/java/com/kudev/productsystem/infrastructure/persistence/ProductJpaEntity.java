@@ -31,7 +31,6 @@ class ProductJpaEntity {
     private boolean active;
 
     protected ProductJpaEntity() {
-        // requerido por JPA
     }
 
     ProductJpaEntity(UUID id, String name, String description,
