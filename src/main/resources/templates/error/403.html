@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sin permiso')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-5 text-center">
+    <h1 class="display-6">Sin permiso</h1>
+    <p class="text-muted">No tienes permisos para ver esta página.</p>
+    <a class="btn btn-primary" th:href="@{/products}">Volver a productos</a>
+</main>
+</body>
+</html>

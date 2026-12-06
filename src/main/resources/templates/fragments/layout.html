@@ -7,9 +7,21 @@
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
 </head>
 <body>
-<nav th:fragment="navbar" class="navbar navbar-dark bg-dark">
+<nav th:fragment="navbar" class="navbar navbar-expand navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" th:href="@{/products}">ProductSystem</a>
+
+        <ul class="navbar-nav me-auto" th:if="${currentUsername}">
+            <li class="nav-item"><a class="nav-link" th:href="@{/products}">Productos</a></li>
+            <li class="nav-item" th:if="${isAdmin}"><a class="nav-link" th:href="@{/users}">Usuarios</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3" th:if="${currentUsername}">
+            <span class="navbar-text" th:text="${currentUsername}"></span>
+            <form class="m-0" th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-sm btn-outline-light">Salir</button>
+            </form>
+        </div>
     </div>
 </nav>
 </body>

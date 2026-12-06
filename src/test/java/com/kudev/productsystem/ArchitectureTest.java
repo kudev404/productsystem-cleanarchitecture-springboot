@@ -29,7 +29,7 @@ class ArchitectureTest {
             noClasses().that().resideInAPackage(APPLICATION)
                     .should().dependOnClassesThat().resideInAnyPackage(
                             INFRASTRUCTURE, WEB,
-                            "org.springframework.data..", "jakarta.persistence..", "org.hibernate..");
+                            "org.springframework.data..", "jakarta.persistence..", "org.hibernate..", "org.springframework.security..");
 
     @ArchTest
     static final ArchRule webDoesNotTouchInfrastructure =
